@@ -6,6 +6,8 @@ const keyboard = document.getElementById("keyboard");
 const messageContainer = document.getElementById("message");
 const reloadButton = document.getElementById("reload");
 const stageLabel = document.getElementById("stage");
+const clueLabel = document.getElementById("clue");
+const chain = document.getElementById("chain");
 
 // ----------------------------
 // Game state
@@ -44,15 +46,15 @@ const totalRevealDuration = () =>
 const BIRTHDAY_WORDS = ["SOLVE", "THESE", "WORDS", "TRUST", "CLUES", "SMILE", "HAPPY", "BDAYY", "MEKUU"];
 let puzzleIndex = 0;
 const JOURNEY_STOPS = [
-    { name: "Wembley", background: "wembley", message: "A little challenge…" },
-    { name: "Wembley", background: "wembley", message: "The journey starts here." },
-    { name: "King's Cross", background: "kings-cross", message: "A new stop awaits." },
-    { name: "King's Cross", background: "kings-cross", message: "Keep following the clues." },
-    { name: "Stratford", background: "stratford", message: "The next part is closer." },
-    { name: "Stratford", background: "stratford", message: "One last surprise…" },
-    { name: "Bath", background: "bath", message: "The golden hour of the journey." },
-    { name: "Bath", background: "bath", message: "Almost at the destination." },
-    { name: "Every mile led here", background: "long-distance", message: "Your birthday message is ready." },
+    { name: "Wembley", background: "wembley", clue: "Bring a difficult task to an end.", message: "A little challenge…" },
+    { name: "Tower Bridge", background: "tower-bridge", clue: "Point to the things right in front of you.", message: "The journey starts here." },
+    { name: "King's Cross", background: "kings-cross", clue: "They appear one by one on this board.", message: "A new stop awaits." },
+    { name: "London Aquatics Centre", background: "aquatics", clue: "Have faith in the path ahead.", message: "Keep following the clues." },
+    { name: "Bath", background: "bath", clue: "Little hints that make a mystery solvable.", message: "The next part is closer." },
+    { name: "Dibrugarh", background: "dibrugarh", clue: "A small expression that can travel any distance.", message: "One last surprise…" },
+    { name: "Long distance", background: "phone", clue: "The first word of a familiar birthday wish.", message: "You are nearly there." },
+    { name: "Long distance", background: "phone", clue: "Birthday, shortened to fit this game.", message: "One last surprise…" },
+    { name: "Long distance", background: "phone", clue: "The name this whole journey leads to.", message: "Your birthday message is ready." },
 ];
 
 let allowedWords;
@@ -320,7 +322,15 @@ function applyJourneyStop() {
     const stop = JOURNEY_STOPS[puzzleIndex];
     document.body.dataset.stop = stop.background;
     stageLabel.textContent = `${stop.name} · Puzzle ${puzzleIndex + 1} of ${BIRTHDAY_WORDS.length}`;
+    clueLabel.textContent = `Clue: ${stop.clue}`;
+    renderChain(puzzleIndex);
     showMessage(stop.message, { duration: 1900 });
+}
+
+function renderChain(solvedCount) {
+    chain.innerHTML = BIRTHDAY_WORDS.map((word, index) =>
+        `<span class="chain-word ${index < solvedCount ? "solved" : "locked"}">${index < solvedCount ? word : "•••••"}</span>`
+    ).join('<span class="chain-arrow" aria-hidden="true">→</span>');
 }
 
 // ----------------------------
@@ -487,6 +497,7 @@ function handleWin(rowIndex) {
     // eslint-disable-next-line no-unused-expressions
     void row.offsetWidth;
     row.classList.add("bounce");
+    renderChain(puzzleIndex + 1);
 
     if (isFinalPuzzle) {
         queueAnimationTimeout(showFinalCelebration, 1900);
