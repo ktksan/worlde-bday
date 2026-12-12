@@ -27,13 +27,19 @@
         </header>
 
         <section id="journey-info" aria-live="polite">
-            <p id="clue"></p>
+            <button id="hint-button" type="button" aria-haspopup="dialog">Hint</button>
             <div id="chain" aria-label="Solved word chain"></div>
         </section>
 
         <section id="board" aria-label="Guess board"></section>
 
         <div id="message" role="status" aria-live="polite"></div>
+
+        <dialog id="hint-dialog" aria-labelledby="hint-title">
+            <button id="close-hint" type="button" aria-label="Close hint">×</button>
+            <p id="hint-title">A little hint</p>
+            <p id="clue"></p>
+        </dialog>
 
         <section id="keyboard" aria-label="On-screen keyboard"></section>
     </main>
