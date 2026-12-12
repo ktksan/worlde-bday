@@ -1,9 +1,11 @@
 # Journey background credits
 
 - Wembley — *Wembley Stadium at night*, by Postmortem. Public domain. Source: https://commons.wikimedia.org/wiki/File:Wembley_Stadium_at_night.jpg
-- King's Cross — *King's Cross Station - main line interior*, by The Carlisle Kid. Used under CC BY-SA 2.0. Source: https://commons.wikimedia.org/wiki/File:King%27s_Cross_Station_-_main_line_interior_-_geograph.org.uk_-_3705914.jpg
-- Stratford — *The building of The Olympic Park, Stratford, London, UK*, by Garry Knight. Used under CC BY 2.0. Source: https://commons.wikimedia.org/wiki/File:The_building_of_The_Olympic_Park_,Stratford,_London,_UK_(7116304327).jpg
-- Bath — *Pulteney Bridge - Bath, England*, by Daderot. Released under CC0 1.0. Source: https://commons.wikimedia.org/wiki/File:Pulteney_Bridge_-_Bath,_England_-_DSC09864.jpg
+- Tower Bridge — *Tower Bridge 2006*, by G B 49. CC0 1.0. Source: https://commons.wikimedia.org/wiki/File:Tower_Bridge_2006.jpg
+- King's Cross — *Kings Cross Station London UK*, by Mervyn Rands 3374de. CC BY-SA 4.0. Source: https://commons.wikimedia.org/wiki/File:Kings_Cross_Station_London_UK.jpg
+- Stratford — *London Aquatics Centre 2022*, by Arne Müseler. CC BY-SA 3.0. Source: https://commons.wikimedia.org/wiki/File:London_Aquatics_Centre_2022.jpg
+- Bath — *Pulteney Bridge, Bath, front view*, public domain. Source: https://commons.wikimedia.org/wiki/File:Pulteney_Bridge,_Bath,_front_view.jpg
+- Dibrugarh — *Bogibeel Bridge view*, CC0 1.0. Source: https://commons.wikimedia.org/wiki/File:Bogibeel_Bridge_view.jpg
 
 The final long-distance stage uses an original CSS-only night-sky and route-dot background.
 
