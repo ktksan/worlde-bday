@@ -41,8 +41,19 @@ const FLIP_STAGGER = 300;
 const totalRevealDuration = () =>
     (MAX_COLS - 1) * FLIP_STAGGER + FLIP_IN_DURATION + FLIP_OUT_DURATION;
 
-const BIRTHDAY_WORDS = ["HAPPY", "BDAYY", "MEKUU"];
+const BIRTHDAY_WORDS = ["SOLVE", "THESE", "WORDS", "TRUST", "CLUES", "SMILE", "HAPPY", "BDAYY", "MEKUU"];
 let puzzleIndex = 0;
+const JOURNEY_STOPS = [
+    { name: "Wembley", background: "wembley", message: "A little challenge…" },
+    { name: "Wembley", background: "wembley", message: "The journey starts here." },
+    { name: "King's Cross", background: "kings-cross", message: "A new stop awaits." },
+    { name: "King's Cross", background: "kings-cross", message: "Keep following the clues." },
+    { name: "Stratford", background: "stratford", message: "The next part is closer." },
+    { name: "Stratford", background: "stratford", message: "One last surprise…" },
+    { name: "Bath", background: "bath", message: "The golden hour of the journey." },
+    { name: "Bath", background: "bath", message: "Almost at the destination." },
+    { name: "Every mile led here", background: "long-distance", message: "Your birthday message is ready." },
+];
 
 let allowedWords;
 let allowedWordsLoadFailed = false;
@@ -289,7 +300,7 @@ function initGame() {
             if (nextWord) {
                 targetWord = nextWord;
                 isTargetWordLoading = false;
-                stageLabel.textContent = `Puzzle ${puzzleIndex + 1} of ${BIRTHDAY_WORDS.length}`;
+                applyJourneyStop();
                 return;
             }
 
@@ -303,6 +314,13 @@ function initGame() {
             isTargetWordLoading = false;
             showMessage("Using backup word");
         });
+}
+
+function applyJourneyStop() {
+    const stop = JOURNEY_STOPS[puzzleIndex];
+    document.body.dataset.stop = stop.background;
+    stageLabel.textContent = `${stop.name} · Puzzle ${puzzleIndex + 1} of ${BIRTHDAY_WORDS.length}`;
+    showMessage(stop.message, { duration: 1900 });
 }
 
 // ----------------------------
