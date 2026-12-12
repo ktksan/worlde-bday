@@ -8,6 +8,9 @@ const reloadButton = document.getElementById("reload");
 const stageLabel = document.getElementById("stage");
 const clueLabel = document.getElementById("clue");
 const chain = document.getElementById("chain");
+const hintButton = document.getElementById("hint-button");
+const hintDialog = document.getElementById("hint-dialog");
+const closeHintButton = document.getElementById("close-hint");
 
 // ----------------------------
 // Game state
@@ -183,6 +186,11 @@ function registerInputHandlers() {
         if (!key) return;
         handleOnScreenKey(key.dataset.key);
     });
+    hintButton.addEventListener("click", () => hintDialog.showModal());
+    closeHintButton.addEventListener("click", () => hintDialog.close());
+    hintDialog.addEventListener("click", event => {
+        if (event.target === hintDialog) hintDialog.close();
+    });
 }
 
 function isEditableElement(el) {
@@ -323,6 +331,7 @@ function applyJourneyStop() {
     document.body.dataset.stop = stop.background;
     stageLabel.textContent = `${stop.name} · Puzzle ${puzzleIndex + 1} of ${BIRTHDAY_WORDS.length}`;
     clueLabel.textContent = `Clue: ${stop.clue}`;
+    if (hintDialog.open) hintDialog.close();
     renderChain(puzzleIndex);
     showMessage(stop.message, { duration: 1900 });
 }
