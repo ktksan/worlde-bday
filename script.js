@@ -46,16 +46,16 @@ const FLIP_STAGGER = 300;
 const totalRevealDuration = () =>
     (MAX_COLS - 1) * FLIP_STAGGER + FLIP_IN_DURATION + FLIP_OUT_DURATION;
 
-const BIRTHDAY_WORDS = ["SOLVE", "THESE", "WORDS", "TRUST", "CLUES", "SMILE", "HAPPY", "BDAYY", "MEKUU"];
+const BIRTHDAY_WORDS = ["GUESS", "WORDS", "MILES", "APART", "STILL", "CLOSE", "HAPPY", "BDAYY", "MEKUU"];
 let puzzleIndex = 0;
 const JOURNEY_STOPS = [
-    { name: "Wembley", background: "wembley", clue: "Bring a difficult task to an end.", message: "A little challenge…" },
-    { name: "Tower Bridge", background: "tower-bridge", clue: "Point to the things right in front of you.", message: "The journey starts here." },
-    { name: "King's Cross", background: "kings-cross", clue: "They appear one by one on this board.", message: "A new stop awaits." },
-    { name: "London Aquatics Centre", background: "aquatics", clue: "Have faith in the path ahead.", message: "Keep following the clues." },
-    { name: "Bath", background: "bath", clue: "Little hints that make a mystery solvable.", message: "The next part is closer." },
-    { name: "Dibrugarh", background: "dibrugarh", clue: "A small expression that can travel any distance.", message: "One last surprise…" },
-    { name: "Long distance", background: "phone", clue: "The first word of a familiar birthday wish.", message: "You are nearly there." },
+    { name: "Wembley", background: "wembley", clue: "Make an attempt at a hidden answer.", message: "A little challenge…" },
+    { name: "Tower Bridge", background: "tower-bridge", clue: "They fill books, messages, and this game.", message: "The journey starts here." },
+    { name: "King's Cross", background: "kings-cross", clue: "Units used to measure a long distance.", message: "A new stop awaits." },
+    { name: "London Aquatics Centre", background: "aquatics", clue: "Separated by distance.", message: "Keep following the clues." },
+    { name: "Bath", background: "bath", clue: "Even so; nevertheless.", message: "The next part is closer." },
+    { name: "Dibrugarh", background: "dibrugarh", clue: "Near in feeling, even when not nearby.", message: "One last surprise…" },
+    { name: "Long distance", background: "phone", clue: "Feeling full of joy.", message: "You are nearly there." },
     { name: "Long distance", background: "phone", clue: "Birthday, shortened to fit this game.", message: "One last surprise…" },
     { name: "Long distance", background: "phone", clue: "The name this whole journey leads to.", message: "Your birthday message is ready." },
 ];
